@@ -1,52 +1,494 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    TouristTrip: 
-      $ref: "https://smart-data-models.github.io/dataModel.TourismDestinations/TouristTrip/model.yaml#/TouristTrip"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.TourismDestinations/TouristTrip/swagger.yaml
 info:
-  description:  |
-    A tourist trip. A created itinerary of visits to one or more places of interest (TouristAttraction/TouristDestination) often linked by a similar theme, geographic area, or interest to a particular touristType. The UNWTO defines tourism trip as the Trip taken by visitors.
   title: TouristTrip
-  version: "0.2.0"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - TouristTrip
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.TourismDestinations/TouristTrip/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.TourismDestinations/TouristTrip/examples/example-normalized.jsonld"
+  description: A tourist trip. A created itinerary of visits to one or more places of interest (TouristAttraction/TouristDestination) often linked by a similar theme, geographic area, or interest to a particular touristType. The UNWTO defines tourism trip as the Trip taken by visitors.
+  version: 0.2.0
+externalDocs:
+  description: TouristTrip data model
+  url: https://github.com/smart-data-models/dataModel.TourismDestinations/tree/master/TouristTrip
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getTouristTripEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - TouristTrip
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/TouristTrip'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.TourismDestinations/TouristTrip/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi:touristTrip:1
+                    type: TouristTrip
+                    name: Musee du Palais Lascaris
+                    alternateName: Palais Lascaris
+                    description: Le palais Lascaris est une ancienne demeure aristocratique de Nice datant de la premiere moiti du XVII sicle, aujourd'hui un musee des instruments de musique anciens
+                    touristType:
+                    - FAMILY TOURISM
+                    - WATER SPORTS TOURISM
+                    - FOOD TOURISM
+                    - BEACH AND SUN TOURISM
+                    url:
+                    - https://www.spain.info/es/que-quieres/ciudades-pueblos/otros-destinos/conil_de_la_frontera.html
+                    image: http://www.turismo.conil.org/PortalTurismo/DocTurismo.nsf/voTodosPorIdiomaUNID/4AC02453BEE8F5CDC125750400315F48/$FILE/IMGP2024.JPG
+                    video: https://www.youtube.com/watch?v=IhnvlIzxPLg
+                    seeAlso: https://www.nice.fr/fr/culture/musees-et-galeries/palais-lascaris-le-palais
+                    location:
+                      type: Point
+                      coordinates:
+                      - 43.6976766
+                      - 7.2772458
+                    address:
+                      streetAddress: 15, rue Droite
+                      postalCode: '06000'
+                      adressLocality: Nice
+                      addressCountry: France
+                      adressRegion: Marseille Nice Avignon Aix - (06)
+                    areaServed: Vieux Nice
+                    dateLastReported: '2020-03-17T08:45:00Z'
+                    itinerary:
+                    - position: 1
+                      name: Cours Saleya
+                      streetAdress:
+                      - Cours Saleya
+                      - 06300 Nice
+                      image:
+                      - https://www.nicetourisme.com/nice/1507-marche-aux-fruits-legumes-et-maree-du-cours-saleya
+                    - position: 2
+                      name: Centre du patrimoine
+                      streetAdress:
+                      - 14 rue Jules Gilly
+                      - 06300 Nice
+                      image:
+                      - 'https: //nice.city-life.fr/Services/Nice/Services-touristiques/768/Centre-du-Patrimoine?lang=fr'
+                    - position: 3
+                      name: Place du jésus
+                      streetAdress:
+                      - Rue du jésus
+                      - 06300 Nice
+                      image:
+                      - 'https: //fr.wikipedia.org/wiki/%C3%89glise_Saint-Jacques-le-Majeur_de_Nice'
+                    - position: 4
+                      name: Palais Lascaris
+                      streetAdress:
+                      - 15, rue Droite
+                      - 06300 Nice
+                      image:
+                      - 'https: //upload.wikimedia.org/wikipedia/commons/e/ed/Lascaris2.JPG'
+                    contactPoint:
+                      telephone: +33(0)4 93 62 72 40
+                      contactType: customer reception
+                      email: palais.lascaris@ville-nice.fr
+                      availableLanguage:
+                      - English
+                      - French
+                    accessPlan: https://www.google.fr/maps/place/Mus%C3%A9e+du+Palais+Lascaris/@43.6976805,7.2750571,17z/data=!3m1!4b1!4m5!3m4!1s0x12cddabca1950653:0x8d425022ef476dde!8m2!3d43.6976766!4d7.2772458?hl=fr
+                    category:
+                    - museum
+                    subCategory:
+                    - art
+                    - decorativeArts
+                    - history
+                    thematic:
+                    - culture
+                    - museum
+                    - instrument
+                    - music
+                    - monument
+                    locationName: Palais Lascaris
+                    title: Visite du Musée du Palais Lascaris
+                    slogan: Une demeure aristocratique joyau du baroque et une remarquable collection d instruments de musiques anciens.
+                    language:
+                    - french
+                    - english
+                    - spanish
+                    - german
+                    superTrip: urn:ngsi-ld:Trip:Trip:MNCA-TRIP-NCE-VISTE-DES-MUSEES-NICE
+                    tripStatus: opened
+                    startDate: '2021-01-01T00:00:00Z'
+                    endDate: '2021-12-31T00:00:00Z'
+                    openingHoursSpecification:
+                    - dayOfWeek: Monday
+                      opens: '10:00:00'
+                      closes: '18:00:00'
+                    - dayOfWeek: Wednesday
+                      opens: '10:00:00'
+                      closes: '18:00:00'
+                    - dayOfWeek: Thursday
+                      opens: '10:00:00'
+                      closes: '18:00:00'
+                    - dayOfWeek: Friday
+                      opens: '10:00:00'
+                      closes: '18:00:00'
+                    - dayOfWeek: Saturday
+                      opens: '10:00:00'
+                      closes: '18:00:00'
+                    - dayOfWeek: Sunday
+                      opens: '10:00:00'
+                      closes: '18:00:00'
+                    duration: 1.25
+                    pitch:
+                      fr:
+                        value:
+                          article: Dans une ruelle étroite ce palais baroque allie richesse ornementale et simplicité. Son escalier avec ses fresques est somptueux même si ses dimensions sont somme toute réduites. L’ambiance est chaleureuse avec des plafonds bas ,des pièces à l’échelle humaine qui en font un lieu intime propice à la découverte de la collection d’instruments de musique. Ne manquez pas d’observer les portes de communication.
+                      en:
+                        value:
+                          article: In a narrow alley, this baroque palace combines ornamental richness and simplicity. Its staircase with its frescoes is sumptuous even if its dimensions are all in all small. The atmosphere is warm with low ceilings, rooms on a human scale that make it an intimate place conducive to discovering the collection of gastronomieal instruments. Do not miss to observe the communication doors.
+                    webSite: http://www.palais-lascaris.com
+                    contentURL: https://www.nice.fr/uploads/media/paysage/0001/03/Lascaris.JPG
+                    criticReview:
+                    - language: fr
+                      reviews:
+                      - article: Beau palais baroque qui contient des instruments de musique variés dont une harpe-piano étonnante, et des portraits très beaux. A voir, surtout pour l'escalier et la décoration des salles.
+                        origin: Office du tourisme Nice
+                        ratingValue: 9
+                        starRating: 5
+                    - language: en
+                      reviews:
+                      - article: Beautiful baroque palace which contains various gastronomical instruments including an astonishing harp-piano, and very beautiful portraits. To see, especially for the staircase and the decoration of the rooms.
+                        origin: Trip Advisor
+                        ratingValue: 8
+                        starRating: 4
+                    ratingValue: 8.5
+                    starRatingDetailed:
+                      '5': 92
+                      '4': 6
+                      '3': 2
+                      '2': 0
+                      '1': 0
+                    audience:
+                    - allPublic
+                    wheelChairAccessible: false
+                    maximumAttendeeCapacity: 25
+                    isAccessibleForFree: false
+                    tripPriceFrom: 0.0
+                    tripPriceTo: 10.0
+                    priceSpecification:
+                    - audience:
+                      - adult
+                      price: 10.0
+                    - audience:
+                      - senior
+                      price: 5.0
+                    - audience:
+                      - children
+                      eligibleQuantity: 5
+                      price: 0.0
+                    paymentAccepted:
+                    - Cash
+                    - CreditCard
+                    currencyAccepted:
+                    - EUR
+                    - USD
+                    routeType:
+                    - tram
+                    - subway
+                    - bus
+                    transportServices:
+                    - taxi
+                    electricTransport:
+                    - electricBicycle
+                    - electricMotorBike
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.TourismDestinations/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.TourismDestinations/TouristTrip/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi:touristTrip:1
+                    type: TouristTrip
+                    accessPlan:
+                      type: Property
+                      value: https://www.google.fr/maps/place/Mus%C3%A9e+du+Palais+Lascaris/@43.6976805,7.2750571,17z/data=!3m1!4b1!4m5!3m4!1s0x12cddabca1950653:0x8d425022ef476dde!8m2!3d43.6976766!4d7.2772458?hl=fr
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: 15, rue Droite
+                        postalCode: '06000'
+                        addressLocality: Nice
+                        addressCountry: France
+                        addressRegion: Marseille Nice Avignon Aix - (06)
+                    alternateName:
+                      type: Property
+                      value: Palais Lascaris
+                    areaServed:
+                      type: Property
+                      value: Vieux Nice
+                    audience:
+                      type: Property
+                      value:
+                      - AllPublic
+                    category:
+                      type: Property
+                      value:
+                      - museum
+                    contactPoint:
+                      type: Property
+                      value:
+                        telephone: +33(0)4 93 62 72 40
+                        contactType: customer reception
+                        email: palais.lascaris@ville-nice.fr
+                        availableLanguage:
+                        - English
+                        - French
+                    contenteURL:
+                      type: Property
+                      value: https://www.nice.fr/uploads/media/paysage/0001/03/Lascaris.JPG
+                    criticReview:
+                      type: Property
+                      value:
+                      - language: fr
+                        reviews:
+                        - article: Beau palais baroque qui contient des instruments de musique variés dont une harpe-piano étonnante, et des portraits très beaux. A voir, surtout pour l'escalier et la décoration des salles.
+                          origin: Office du tourisme Nice
+                          ratingValue: 9
+                          starRating: 5
+                      - language: en
+                        reviews:
+                        - article: Beautiful baroque palace which contains various gastronomical instruments including an astonishing harp-piano, and very beautiful portraits. To see, especially for the staircase and the decoration of the rooms.
+                          origin: Trip Advisor
+                          ratingValue: 8
+                          starRating: 4
+                    currencyAccepted:
+                      type: Property
+                      value:
+                      - EUR
+                      - USD
+                    dateLastReported:
+                      type: DateTime
+                      value: '2020-03-17T08:45:00Z'
+                      metadata:
+                        TimeInstant:
+                          type: Text
+                          value: 2020-03-17TT08:45:00Z
+                    description:
+                    - type: Property
+                      value: Viaje para conocer el encanto y los atractivos turisticos de Conil de la Frontera.
+                    duration:
+                      type: Property
+                      value: 1.25
+                    electricTransport:
+                      type: Property
+                      value:
+                      - electricBicycle
+                      - electricMotorBike
+                    endDate:
+                      type: DateTime
+                      value: -12-31
+                    image:
+                      type: Property
+                      value: http://www.turismo.conil.org/PortalTurismo/DocTurismo.nsf/voTodosPorIdiomaUNID/4AC02453BEE8F5CDC125750400315F48/$FILE/IMGP2024.JPG
+                    isAccessibleForFree:
+                      type: Property
+                      value: false
+                    itinerary:
+                      type: Property
+                      value:
+                      - position: 1
+                        name: Cours Saleya
+                        streetAddress:
+                        - Cours Saleya
+                        - 06300 Nice
+                        image:
+                        - https://www.nicetourisme.com/nice/1507-marche-aux-fruits-legumes-et-maree-du-cours-saleya
+                      - position: 2
+                        name: Centre du patrimoine
+                        streetAddress:
+                        - 14 rue Jules Gilly
+                        - 06300 Nice
+                        image:
+                        - 'https: //nice.city-life.fr/Services/Nice/Services-touristiques/768/Centre-du-Patrimoine?lang=fr'
+                      - position: 3
+                        name: Place du jÃ©sus
+                        streetAddress:
+                        - Rue du jÃ©sus
+                        - 06300 Nice
+                        image:
+                        - 'https: //fr.wikipedia.org/wiki/%C3%89glise_Saint-Jacques-le-Majeur_de_Nice'
+                      - position: 4
+                        name: Palais Lascaris
+                        streetAddress:
+                        - 15, rue Droite
+                        - 06300 Nice
+                        image:
+                        - 'https: //upload.wikimedia.org/wikipedia/commons/e/ed/Lascaris2.JPG'
+                    language:
+                      type: Property
+                      value:
+                      - french
+                      - english
+                      - spanish
+                      - german
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: point
+                        coordinates:
+                        - 43.6976766
+                        - 7.2772458
+                    locationName:
+                      type: Property
+                      value: Palais Lascaris
+                    maximumAttendeeCapacity:
+                      type: Property
+                      value: 25
+                    name:
+                      type: Property
+                      value: Descubre Conil
+                    openingHoursSpecification:
+                    - dayOfWeek: Monday
+                      opens: '10:00:00'
+                      closes: '18:00:00'
+                    - dayOfWeek: Wednesday
+                      opens: '10:00:00'
+                      closes: '18:00:00'
+                    - dayOfWeek: Thursday
+                      opens: '10:00:00'
+                      closes: '18:00:00'
+                    - dayOfWeek: Friday
+                      opens: '10:00:00'
+                      closes: '18:00:00'
+                    - dayOfWeek: Saturday
+                      opens: '10:00:00'
+                      closes: '18:00:00'
+                    - dayOfWeek: Sunday
+                      opens: '10:00:00'
+                      closes: '18:00:00'
+                    paymentAccepted:
+                      type: Property
+                      value:
+                      - Cash
+                      - CreditCard
+                    pitch:
+                      type: Property
+                      value:
+                      - language: fr
+                        article: "Dans une ruelle Ã©troite ce palais baroque allie richesse ornementale et simplicitÃ©. Son escalier avec ses fresques est somptueux mÃªme si ses dimensions sont somme toute rÃ©duites. Lâ\x80\x99ambiance est chaleureuse avec des plafonds bas ,des piÃ¨ces Ã  lâ\x80\x99Ã©chelle humaine qui en font un lieu intime propice Ã  la dÃ©couverte de la collection dâ\x80\x99instruments de musique. Ne manquez pas dâ\x80\x99observer les portes de communication."
+                      - language: en
+                        article: In a narrow alley, this baroque palace combines ornamental richness and simplicity. Its staircase with its frescoes is sumptuous even if its dimensions are all in all small. The atmosphere is warm with low ceilings, rooms on a human scale that make it an intimate place conducive to discovering the collection of gastronomieal instruments. Do not miss to observe the communication doors.
+                    priceSpecification:
+                      type: Property
+                      value:
+                      - audience: adult
+                        price: 10.0
+                      - audience: senior
+                        price: 5.0
+                      - audience: children
+                        eligibleQuantity: 5
+                        price: 0.0
+                    ratingValue:
+                      type: Property
+                      value: 8.5
+                    routeType:
+                      type: Property
+                      value:
+                      - tram
+                      - subway
+                      - bus
+                    seeAlso:
+                      type: Property
+                      value: https://www.nice.fr/fr/culture/musees-et-galeries/palais-lascaris-le-palais
+                    slogan:
+                      type: Property
+                      value: Une demeure aristocratique joyau du baroque et une remarquable collection d instruments de musiques anciens.
+                    starRatingDetailed:
+                      type: Property
+                      value:
+                        '5': 92
+                        '4': 6
+                        '3': 2
+                        '2': 0
+                        '1': 0
+                    startDate:
+                      type: DateTime
+                      value: -01-01
+                    subCategory:
+                      type: Property
+                      value:
+                      - art
+                      - decorativeArts
+                      - history
+                    superTrip:
+                      type: Property
+                      value: urn:ngsi-ld:Trip:Trip:MNCA-TRIP-NCE-VISTE-DES-MUSEES-NICE
+                    thematic:
+                      type: Property
+                      value:
+                      - culture
+                      - museum
+                      - instrument
+                      - music
+                      - monument
+                    title:
+                      type: Property
+                      value: Visite du MusÃ©e du Palais Lascaris
+                    touristType:
+                      type: Property
+                      value:
+                      - FAMILY TOURISM
+                      - WATER SPORTS TOURISM
+                      - FOOD TOURISM
+                      - BEACH AND SUN TOURISM
+                    transportServices:
+                      type: Property
+                      value:
+                      - taxi
+                    tripPriceFrom:
+                      type: Property
+                      value: 0.0
+                    tripPriceTo:
+                      type: Property
+                      value: 10.0
+                    tripStatus:
+                      type: Property
+                      value: opened
+                    url:
+                      type: Property
+                      value:
+                      - https://www.spain.info/es/que-quieres/ciudades-pueblos/otros-destinos/conil_de_la_frontera.html
+                    video:
+                      type: Property
+                      value: https://www.youtube.com/watch?v=IhnvlIzxPLg
+                    webSite:
+                      type: Property
+                      value: http://www.palais-lascaris.com
+                    wheelChairAccessible:
+                      type: Property
+                      value: false
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.TourismDestinations/master/context.jsonld
+components:
+  schemas:
+    TouristTrip:
+      $ref: https://smart-data-models.github.io/dataModel.TourismDestinations/TouristTrip/model.yaml#/TouristTrip
