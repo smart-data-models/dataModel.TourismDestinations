@@ -7,7 +7,7 @@ Version: 0.2.2
 Upcoming or past event associated with this place, organization, or action.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.TourismDestinations/Event/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.TourismDestinations/Event/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.TourismDestinations/blob/master/Event/doc/spec.md)
 

@@ -8,7 +8,7 @@ Hourly observation of visitor dwell time (permanence duration) at a specific loc
 
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.TourismDestinations/TourismDwellTimeObserved/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.TourismDestinations/TourismDwellTimeObserved/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.TourismDestinations/blob/master/TourismDwellTimeObserved/doc/spec.md)
 
