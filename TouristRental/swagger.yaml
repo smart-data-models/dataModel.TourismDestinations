@@ -1,52 +1,93 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    TouristRental: 
-      $ref: "https://smart-data-models.github.io/dataModel.TourismDestinations/TouristRental/model.yaml#/TouristRental"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.TourismDestinations/TouristRental/swagger.yaml
 info:
-  description:  |
-    A rental of a facility from a tourist
   title: TouristRental
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - TouristRental
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.TourismDestinations/TouristRental/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.TourismDestinations/TouristRental/examples/example-normalized.jsonld"
+  description: A rental of a facility from a tourist
+  version: 0.0.1
+externalDocs:
+  description: TouristRental data model
+  url: https://github.com/smart-data-models/dataModel.TourismDestinations/tree/master/TouristRental
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getTouristRentalEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - TouristRental
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/TouristRental'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.TourismDestinations/TouristRental/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:TouristRental:VC:17
+                    type: TouristRental
+                    rentalSource: urn:ngsi-ld:Vehicle:VC:0001
+                    startDate: '2018-09-21T12:00:00Z'
+                    endDate: '2018-09-21T12:00:00Z'
+                    leadTourist: urn:ngsi-ld:TouristProfile:VC:0001
+                    consumptionBehaviour:
+                    - urn:ngsi-ld:ConsumptionBehaviour:VC:42
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.TourismDestinations/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.TourismDestinations/TouristRental/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:TouristRental:VC:17
+                    type: TouristRental
+                    rentalSource:
+                      type: Relationship
+                      object: urn:ngsi-ld:Vehicle:VC:0001
+                    startDate:
+                      type: Property
+                      value:
+                        '@type': date-time
+                        '@value': '2018-09-21T12:00:00Z'
+                    endDate:
+                      type: Property
+                      value:
+                        '@type': date-time
+                        '@value': '2018-09-21T12:00:00Z'
+                    leadTourist:
+                      type: Relationship
+                      object: urn:ngsi-ld:TouristProfile:VC:0001
+                    consumptionBehaviour:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:ConsumptionBehaviour:VC:42
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.TourismDestinations/master/context.jsonld
+components:
+  schemas:
+    TouristRental:
+      $ref: https://smart-data-models.github.io/dataModel.TourismDestinations/TouristRental/model.yaml#/TouristRental

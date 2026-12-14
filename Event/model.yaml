@@ -1,5 +1,5 @@
 Event:
-  description: 'Upcoming or past event associated with this place, organization, or action.'
+  description: Upcoming or past event associated with this place, organization, or action.
   properties:
     accessPlan:
       description: ' Text or Link to the access plan to the item'
@@ -20,36 +20,36 @@ Event:
       description: The mailing address
       properties:
         addressCountry:
-          description: 'The country. For example, Spain'
+          description: The country. For example, Spain
           type: string
           x-ngsi:
             model: https://schema.org/addressCountry
             type: Property
         addressLocality:
-          description: 'The locality in which the street address is, and which is in the region'
+          description: The locality in which the street address is, and which is in the region
           type: string
           x-ngsi:
             model: https://schema.org/addressLocality
             type: Property
         addressRegion:
-          description: 'The region in which the locality is, and which is in the country'
+          description: The region in which the locality is, and which is in the country
           type: string
           x-ngsi:
             model: https://schema.org/addressRegion
             type: Property
         district:
-          description: 'A district is a type of administrative division that, in some countries, is managed by the local government'
+          description: A district is a type of administrative division that, in some countries, is managed by the local government
           type: string
           x-ngsi:
             type: Property
         postOfficeBoxNumber:
-          description: 'The post office box number for PO box addresses. For example, 03578'
+          description: The post office box number for PO box addresses. For example, 03578
           type: string
           x-ngsi:
             model: https://schema.org/postOfficeBoxNumber
             type: Property
         postalCode:
-          description: 'The postal code. For example, 24004'
+          description: The postal code. For example, 24004
           type: string
           x-ngsi:
             model: https://schema.org/https://schema.org/postalCode
@@ -81,7 +81,7 @@ Event:
         model: https://schema.org/Text
         type: Property
     audience:
-      description: 'Type of public concerned by this Event. A combination of Free text (family, adult, children, teenager, senior, allPublic, ...). Enum:''adult, allPublic, children, family, senior, teenager'''
+      description: Type of public concerned by this Event. A combination of Free text (family, adult, children, teenager, senior, allPublic, ...). Enum:'adult, allPublic, children, family, senior, teenager'
       items:
         enum:
           - adult
@@ -95,7 +95,7 @@ Event:
       x-ngsi:
         type: Property
     category:
-      description: 'Category of the Event. A combination of free text to remain flexible to a specific context is offered below as an initial repository or any other value needed by an application. Enum:''shopping, gastronomy, museum, religiousWorship, parksAndGardens, history, outdoorActivities, excursion, wellness'''
+      description: Category of the Event. A combination of free text to remain flexible to a specific context is offered below as an initial repository or any other value needed by an application. Enum:'shopping, gastronomy, museum, religiousWorship, parksAndGardens, history, outdoorActivities, excursion, wellness'
       items:
         enum:
           - excursion
@@ -150,7 +150,7 @@ Event:
                 type: Property
           description: This property links a contact point to information about when the contact point is not available. The details are provided using the Opening Hours Specification class
           x-ngsi:
-            model: http://schema.org/hoursAvailable
+            model: https://schema.org/hoursAvailable
             type: Relationship
         availableLanguage:
           anyOf:
@@ -159,7 +159,7 @@ Event:
                 - items:
                     type: string
                   type: array
-          description: 'A language someone may use with or at the item, service or place. Please use one of the language codes from the IETF BCP 47 standard. It is implemented the Text option but it could be also Language'
+          description: A language someone may use with or at the item, service or place. Please use one of the language codes from the IETF BCP 47 standard. It is implemented the Text option but it could be also Language
           x-ngsi:
             model: http://schema.org/availableLanguage
             type: Property
@@ -188,7 +188,7 @@ Event:
           description: The fax number of the item
           type: string
           x-ngsi:
-            model: http://schema.org/Text
+            model: https://schema.org/Text
             type: Property
         name:
           description: The name of this item
@@ -199,7 +199,7 @@ Event:
           description: The product or service this support contact point is related to (such as product support for a particular product line). This can be a specific product or product line (e.g. 'iPhone') or a general category of products or services (e.g. 'smartphones')
           type: string
           x-ngsi:
-            model: http://schema.org/Text
+            model: https://schema.org/Text
             type: Property
         telephone:
           description: Telephone of this contact
@@ -223,7 +223,7 @@ Event:
       x-ngsi:
         type: Property
     criticReview:
-      description: "Review written or published by a source that is recognized for its reviewing activities. Each items have the format based on the  [Internationalization (i18N) - W3C recommendation for multilanguage](https://www.w3.org/TR/json-ld/#string-internationalization) integrating all items in a single property (ex number 71). Each item is represented by a string with 'Language Value' : 'Article Value'"
+      description: 'Review written or published by a source that is recognized for its reviewing activities. Each items have the format based on the  [Internationalization (i18N) - W3C recommendation for multilanguage](https://www.w3.org/TR/json-ld/#string-internationalization) integrating all items in a single property (ex number 71). Each item is represented by a string with ''Language Value'' : ''Article Value'''
       items:
         properties:
           language:
@@ -261,7 +261,7 @@ Event:
       x-ngsi:
         type: Property
     currencyAccepted:
-      description: 'Currency accepted for payment if `isAccessibleForFree` is False. A combination of a list of active codes defined in the model. [Standard ISO 4217](http://en.wikipedia.org/wiki/ISO_4217), [Crypto Currencies](https://en.wikipedia.org/wiki/List_of_cryptocurrencies) , [Exchange Trading System](https://en.wikipedia.org/wiki/Local_exchange_trading_system)'
+      description: Currency accepted for payment if `isAccessibleForFree` is False. A combination of a list of active codes defined in the model. [Standard ISO 4217](http://en.wikipedia.org/wiki/ISO_4217), [Crypto Currencies](https://en.wikipedia.org/wiki/List_of_cryptocurrencies) , [Exchange Trading System](https://en.wikipedia.org/wiki/Local_exchange_trading_system)
       items:
         description: Every acronym of the currencies accepted
         enum:
@@ -317,7 +317,7 @@ Event:
       x-ngsi:
         type: Property
     duration:
-      description: 'The duration of each show. The unit code (text) of measurement is given using the [UN/CEFACT Common Codes](http://wiki.goodrelations-vocabulary.org/Documentation/UN/CEFACT_Common_Codes). For instance, **HUR** represents **Hours**'
+      description: The duration of each show. The unit code (text) of measurement is given using the [UN/CEFACT Common Codes](http://wiki.goodrelations-vocabulary.org/Documentation/UN/CEFACT_Common_Codes). For instance, **HUR** represents **Hours**
       type: number
       x-ngsi:
         type: Property
@@ -344,12 +344,12 @@ Event:
         model: https://schema.org/endDate
         type: Property
     eventPriceFrom:
-      description: 'Min Price. The unit code (text) of measurement is given using the [UN/CEFACT Common Codes](http://wiki.goodrelations-vocabulary.org/Documentation/UN/CEFACT_Common_Codes). For instance, **EUR** represents **€uro**'
+      description: Min Price. The unit code (text) of measurement is given using the [UN/CEFACT Common Codes](http://wiki.goodrelations-vocabulary.org/Documentation/UN/CEFACT_Common_Codes). For instance, **EUR** represents **€uro**
       type: number
       x-ngsi:
         type: Property
     eventPriceTo:
-      description: 'Max Price. The unit code (text) of measurement is given using the [UN/CEFACT Common Codes](http://wiki.goodrelations-vocabulary.org/Documentation/UN/CEFACT_Common_Codes). For instance, **EUR** represents **€uro**'
+      description: Max Price. The unit code (text) of measurement is given using the [UN/CEFACT Common Codes](http://wiki.goodrelations-vocabulary.org/Documentation/UN/CEFACT_Common_Codes). For instance, **EUR** represents **€uro**
       type: number
       x-ngsi:
         type: Property
@@ -445,15 +445,15 @@ Event:
             type: Property
       description: Unique identifier of the entity
       x-ngsi:
-        type: Property
+        type: Relationship
     isAccessibleForFree:
-      description: 'A flag to signal that the item, event, or place is accessible for free.'
+      description: A flag to signal that the item, event, or place is accessible for free.
       type: boolean
       x-ngsi:
         model: https://schema.org/isAccessibleForFree
         type: Property
     language:
-      description: 'List of Formal language used during the Event expressed from the IETF [BCP 47](https://tools.ietf.org/html/bcp47) standard'
+      description: List of Formal language used during the Event expressed from the IETF [BCP 47](https://tools.ietf.org/html/bcp47) standard
       items:
         type: string
       type: array
@@ -461,20 +461,26 @@ Event:
         model: https://schema.org/language
         type: Property
     location:
-      description: 'Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon'
+      description: Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon
       oneOf:
         - description: Geojson reference to the item. Point
           properties:
             bbox:
+              description: BBox of the  Point
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the Point
               items:
                 type: number
               minItems: 2
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - Point
@@ -489,11 +495,15 @@ Event:
         - description: Geojson reference to the item. LineString
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the LineString
               items:
                 items:
                   type: number
@@ -501,6 +511,8 @@ Event:
                 type: array
               minItems: 2
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - LineString
@@ -515,11 +527,15 @@ Event:
         - description: Geojson reference to the item. Polygon
           properties:
             bbox:
+              description: BBox coordinates of the Polygon
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the Polygon
               items:
                 items:
                   items:
@@ -529,6 +545,8 @@ Event:
                 minItems: 4
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - Polygon
@@ -543,17 +561,23 @@ Event:
         - description: Geojson reference to the item. MultiPoint
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the MulitPoint
               items:
                 items:
                   type: number
                 minItems: 2
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiPoint
@@ -568,11 +592,15 @@ Event:
         - description: Geojson reference to the item. MultiLineString
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the MultiLineString
               items:
                 items:
                   items:
@@ -582,6 +610,8 @@ Event:
                 minItems: 2
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiLineString
@@ -601,6 +631,7 @@ Event:
               minItems: 4
               type: array
             coordinates:
+              description: Coordinates of the MultiPolygon
               items:
                 items:
                   items:
@@ -612,6 +643,8 @@ Event:
                   type: array
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiPolygon
@@ -644,7 +677,7 @@ Event:
           x-ngsi:
             type: Property
         type:
-          description: 'Type of event organizer entity. I.e. organization, company, association'
+          description: Type of event organizer entity. I.e. organization, company, association
           type: string
           x-ngsi:
             type: Property
@@ -662,7 +695,7 @@ Event:
       items:
         properties:
           closes:
-            description: ' 	The closing hour of the place or service on the given day(s) of the week'
+            description: " \tThe closing hour of the place or service on the given day(s) of the week"
             format: time
             type: string
             x-ngsi:
@@ -695,7 +728,7 @@ Event:
                 type: string
                 x-ngsi:
                   type: Property
-            description: 'The day of the week for which these opening hours are valid. URLs from GoodRelations (http://purl.org/goodrelations/v1) are used (for Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday plus a special entry for PublicHolidays)'
+            description: The day of the week for which these opening hours are valid. URLs from GoodRelations (http://purl.org/goodrelations/v1) are used (for Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday plus a special entry for PublicHolidays)
             type: string
             x-ngsi:
               model: http://schema.org/dayOfWeek
@@ -708,36 +741,36 @@ Event:
               type: Property
           validFrom:
             anyOf:
-              - description: ""
+              - description: ''
                 format: date
                 type: string
                 x-ngsi:
                   model: http://schema.org/Date
                   type: Property
-              - description: ""
+              - description: ''
                 format: date-time
                 type: string
                 x-ngsi:
                   model: http://schema.org/DateTime
                   type: Property
-            description: 'The date when the item becomes valid. A date value in the form CCYY-MM-DD or a combination of date and time of day in the form [-]CCYY-MM-DDThh:mm:ss[Z|(+|-)hh:mm] in ISO 8601 date format'
+            description: The date when the item becomes valid. A date value in the form CCYY-MM-DD or a combination of date and time of day in the form [-]CCYY-MM-DDThh:mm:ss[Z|(+|-)hh:mm] in ISO 8601 date format
             x-ngsi:
               type: Property
           validThrough:
             anyOf:
-              - description: ""
+              - description: ''
                 format: date
                 type: string
                 x-ngsi:
                   model: http://schema.org/Date
                   type: Property
-              - description: ""
+              - description: ''
                 format: date-time
                 type: string
                 x-ngsi:
                   model: http://schema.org/DateTime
                   type: Property
-            description: 'The date after when the item is not valid. For example the end of an offer, salary period, or a period of opening hours. A date value in the form CCYY-MM-DD or a combination of date and time of day in the form [-]CCYY-MM-DDThh:mm:ss[Z|(+|-)hh:mm] in ISO 8601 date format'
+            description: The date after when the item is not valid. For example the end of an offer, salary period, or a period of opening hours. A date value in the form CCYY-MM-DD or a combination of date and time of day in the form [-]CCYY-MM-DDThh:mm:ss[Z|(+|-)hh:mm] in ISO 8601 date format
             type: string
             x-ngsi:
               type: Property
@@ -765,12 +798,12 @@ Event:
               type: Property
         description: Unique identifier of the entity
         x-ngsi:
-          type: Property
+          type: Relationship
       type: array
       x-ngsi:
         type: Property
     paymentAccepted:
-      description: 'Accepted payment if `isAccessibleForFree` is False. A combination of a list of active codes defined in the model. Enum:''Cash, CreditCard, CryptoCurrency, other'''
+      description: Accepted payment if `isAccessibleForFree` is False. A combination of a list of active codes defined in the model. Enum:'Cash, CreditCard, CryptoCurrency, other'
       items:
         description: Every element of the payment methods
         enum:
@@ -793,7 +826,7 @@ Event:
       x-ngsi:
         type: Property
     pitch:
-      description: "Pitch of the Event. Each items have the format based on the [Internationalization (i18N) - W3C recommendation for multilanguage](https://www.w3.org/TR/json-ld/#string-internationalization) integrating all items in a single property (ex number 71). Each item is represented by a string with Language Value : Article Value. "
+      description: 'Pitch of the Event. Each items have the format based on the [Internationalization (i18N) - W3C recommendation for multilanguage](https://www.w3.org/TR/json-ld/#string-internationalization) integrating all items in a single property (ex number 71). Each item is represented by a string with Language Value : Article Value. '
       items:
         properties:
           article:
@@ -862,7 +895,7 @@ Event:
       x-ngsi:
         type: Property
     refPointOfInterest:
-      description: 'Reference to all the Point Of interest [PointOfInterest](https://github.com/smart-data-models/dataModel.PointOfInterest/blob/master/PointOfInterest/doc/spec.md) included in the Event. The POI list does not have a chronological order'
+      description: Reference to all the Point Of interest [PointOfInterest](https://github.com/smart-data-models/dataModel.PointOfInterest/blob/master/PointOfInterest/doc/spec.md) included in the Event. The POI list does not have a chronological order
       items:
         anyOf:
           - description: Identifier format of any NGSI entity
@@ -879,12 +912,12 @@ Event:
               type: Property
         description: Unique identifier of the entity
         x-ngsi:
-          type: Property
+          type: Relationship
       type: array
       x-ngsi:
         type: Relationship
     routeType:
-      description: "List of the urban transports (subway, Bus, Tram, ...) available near the event according to the GFTS standard [STOP](https://developers.google.com/transit/gtfs/reference/#stopstxt). A combination of values. Enum:' bus, cableCar, cableTram, ferry, funicular, monorail, subway, train, tram, trolleybus'"
+      description: List of the urban transports (subway, Bus, Tram, ...) available near the event according to the GFTS standard [STOP](https://developers.google.com/transit/gtfs/reference/#stopstxt). A combination of values. Enum:' bus, cableCar, cableTram, ferry, funicular, monorail, subway, train, tram, trolleybus'
       items:
         description: Every element of the possible routes to the event
         enum:
@@ -922,59 +955,59 @@ Event:
       x-ngsi:
         type: Property
     source:
-      description: 'A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object'
+      description: A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object
       type: string
       x-ngsi:
         type: Property
     starRatingDetailed:
       description: 'Detailed star ratings which led to the average value expressed in the ratingValue. Instructions for use: A structured value from 1 to 10 occurrences (Stars) where each element is a string in the format: `NumberOfSTar`: Percent. '
       properties:
-        1:
+        '1':
           description: Value 1 in the rating of the event
           type: number
           x-ngsi:
             type: Property
-        10:
+        '10':
           description: Value 10 in the rating of the event
           type: number
           x-ngsi:
             type: Property
-        2:
+        '2':
           description: Value 2 in the rating of the event
           type: number
           x-ngsi:
             type: Property
-        3:
+        '3':
           description: Value 3 in the rating of the event
           type: number
           x-ngsi:
             type: Property
-        4:
+        '4':
           description: Value 4 in the rating of the event
           type: number
           x-ngsi:
             type: Property
-        5:
+        '5':
           description: Value 5 in the rating of the event
           type: number
           x-ngsi:
             type: Property
-        6:
+        '6':
           description: Value 6 in the rating of the event
           type: number
           x-ngsi:
             type: Property
-        7:
+        '7':
           description: Value 7 in the rating of the event
           type: number
           x-ngsi:
             type: Property
-        8:
+        '8':
           description: Value 8 in the rating of the event
           type: number
           x-ngsi:
             type: Property
-        9:
+        '9':
           description: Value 9 in the rating of the event
           type: number
           x-ngsi:
@@ -1331,9 +1364,9 @@ Event:
     - id
     - type
   type: object
-  x-derived-from: ""
-  x-disclaimer: 'Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2024 Contributors to Smart Data Models Program'
+  x-derived-from: ''
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.TourismDestinations/blob/master/Event/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/dataModel.TourismDestinations/Event/schema.json
-  x-model-tags: ""
+  x-model-tags: ''
   x-version: 0.2.2

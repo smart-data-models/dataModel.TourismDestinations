@@ -7,7 +7,7 @@ Version: 0.2.0
 A tourist trip. A created itinerary of visits to one or more places of interest (TouristAttraction/TouristDestination) often linked by a similar theme, geographic area, or interest to a particular touristType. The UNWTO defines tourism trip as the Trip taken by visitors.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.TourismDestinations/TouristTrip/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.TourismDestinations/TouristTrip/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.TourismDestinations/blob/master/TouristTrip/doc/spec.md)
 

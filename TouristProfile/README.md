@@ -7,7 +7,7 @@ Version: 0.0.1
 Description of a tourist profile based on the characteristics of a person, trip, choice of stay and spending while in destination.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.TourismDestinations/TouristProfile/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.TourismDestinations/TouristProfile/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.TourismDestinations/blob/master/TouristProfile/doc/spec.md)
 
